@@ -24,7 +24,9 @@ PACKAGE_JSON = {
     "activationEvents": [
         "onCustomEditor:umd.editor",
         "onCustomEditor:umd.markdownEditor",
-        "onCommand:umd.openWithUmd"
+        "onCommand:umd.openWithUmd",
+        "onCommand:umd.exportMd",
+        "onCommand:umd.exportUmd"
     ],
     "main": "./extension.js",
     "contributes": {
@@ -43,12 +45,30 @@ PACKAGE_JSON = {
             {
                 "command": "umd.openWithUmd",
                 "title": "Open with UMD"
+            },
+            {
+                "command": "umd.exportMd",
+                "title": "Export .md"
+            },
+            {
+                "command": "umd.exportUmd",
+                "title": "Export .umd"
             }
         ],
         "menus": {
             "explorer/context": [
                 {
                     "command": "umd.openWithUmd",
+                    "when": "resourceExtname == .md || resourceExtname == .markdown",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "umd.exportMd",
+                    "when": "resourceExtname == .umd",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "umd.exportUmd",
                     "when": "resourceExtname == .md || resourceExtname == .markdown",
                     "group": "navigation@1"
                 }
@@ -58,11 +78,31 @@ PACKAGE_JSON = {
                     "command": "umd.openWithUmd",
                     "when": "editorLangId == markdown || resourceExtname == .md || resourceExtname == .markdown",
                     "group": "navigation@1"
+                },
+                {
+                    "command": "umd.exportMd",
+                    "when": "editorLangId == umd || resourceExtname == .umd",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "umd.exportUmd",
+                    "when": "editorLangId == markdown || resourceExtname == .md || resourceExtname == .markdown",
+                    "group": "navigation@1"
                 }
             ],
             "editor/title/context": [
                 {
                     "command": "umd.openWithUmd",
+                    "when": "editorLangId == markdown || resourceExtname == .md || resourceExtname == .markdown",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "umd.exportMd",
+                    "when": "editorLangId == umd || resourceExtname == .umd",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "umd.exportUmd",
                     "when": "editorLangId == markdown || resourceExtname == .md || resourceExtname == .markdown",
                     "group": "navigation@1"
                 }

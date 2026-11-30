@@ -28,6 +28,7 @@ from .agent_kit import (
 )
 from .document.model import Document
 from .document.persistence import open_document
+from .exporter import export_file_to_markdown, export_file_to_umd
 from .installer import install_extension, uninstall_extension
 from .renderers.html import render_document
 
@@ -207,6 +208,18 @@ def cmd_render(args) -> int:
     print(f"gerado: {output}")
     if document.diagnostics:
         _print_diagnostics(document)
+    return 0
+
+
+def cmd_export_md(args) -> int:
+    output = export_file_to_markdown(args.file, args.out)
+    print(f"exportado: {output}")
+    return 0
+
+
+def cmd_export_umd(args) -> int:
+    output = export_file_to_umd(args.file, args.out)
+    print(f"exportado: {output}")
     return 0
 
 
@@ -394,6 +407,16 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("file")
     render.add_argument("-o", "--out", help="arquivo de saída (padrão: ao lado do .umd)")
     render.set_defaults(func=cmd_render)
+
+    export_md = sub.add_parser("export-md", help="exporta um arquivo .umd para Markdown padrão (.md)")
+    export_md.add_argument("file")
+    export_md.add_argument("-o", "--out", help="arquivo .md de saída (padrão: mesma pasta do .umd)")
+    export_md.set_defaults(func=cmd_export_md)
+
+    export_umd = sub.add_parser("export-umd", help="exporta um arquivo .md para UMD (.umd)")
+    export_umd.add_argument("file")
+    export_umd.add_argument("-o", "--out", help="arquivo .umd de saída (padrão: mesma pasta do .md)")
+    export_umd.set_defaults(func=cmd_export_umd)
 
     demo = sub.add_parser("demo", help="executa o ciclo completo do MVP")
     demo.add_argument("file", nargs="?")
