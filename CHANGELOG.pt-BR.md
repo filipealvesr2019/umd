@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.2] — 30/11/2026
+
+### Adicionado
+- **Export .md**: clique com o botão direito em qualquer `.umd` (Explorer, editor ou aba) → **Export .md** para gravar um arquivo Markdown padrão ao lado do original. Converte todos os componentes visuais (cards/columns aninhados, gráficos, tabelas, pipelines, progresso, callouts, tarefas, imagens) e spans de estilo inline em GFM portátil.
+- **Export .umd**: clique com o botão direito em qualquer `.md`/`.markdown` → **Export .umd** para criar o `.umd` correspondente na mesma pasta do original.
+- CLI: `umd export-md` e `umd export-umd`, ambos gravando ao lado do arquivo de origem por padrão e aceitando `-o/--out`.
+- Novo `tests/test_export_md.py` (35 testes): todos os elementos visuais e textuais nos dois sentidos, componentes aninhados, alinhamento de tabelas/pipes escapados, CRLF, idempotência, CLI, declarações de menu do VS Code, paridade JS ↔ Python e renderização dos dois formatos exportados. 137 testes no total.
+
+### Corrigido
+- Componentes aninhados não vazam mais tags UMD cruas no Markdown exportado, `[COLUMNS]` com cards de múltiplas linhas exporta como blocos legíveis em vez de uma única célula escapada, e blocos `[TABLE]`/`[CHART]` vazios mantêm o título.
+
+---
+
 ## [0.0.9] — não lançado
 
 ### Testes

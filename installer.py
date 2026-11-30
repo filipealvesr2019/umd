@@ -14,7 +14,7 @@ PACKAGE_JSON = {
     "name": "ui-markdown-editor",
     "displayName": "UI-Markdown Visual Editor",
     "description": "Interactive Notion-style visual editor for .umd files",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "publisher": "ui-markdown",
     "icon": "icon.png",
     "engines": {

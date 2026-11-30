@@ -6,7 +6,7 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 [![Licença: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Testes](https://img.shields.io/badge/tests-100%20passed-brightgreen.svg)]()
+[![Testes](https://img.shields.io/badge/tests-137%20passed-brightgreen.svg)]()
 [![CI](https://github.com/filipealvesr2019/umd/actions/workflows/ci.yml/badge.svg)](https://github.com/filipealvesr2019/umd/actions/workflows/ci.yml)
 [![Cobertura](https://codecov.io/gh/filipealvesr2019/umd/branch/main/graph/badge.svg)](https://codecov.io/gh/filipealvesr2019/umd)
 [![Zero Dependências](https://img.shields.io/badge/dependencies-0%20external-purple.svg)]()
@@ -38,6 +38,7 @@ Ferramentas tradicionais forçam a escolha entre:
 ## ✨ Recursos principais
 
 - **📄 Zero arquivos companheiros**: texto estilizado, métricas, gráficos, pipelines, callouts, checklists, imagens e tabelas vivem em um único arquivo `.umd` de texto puro.
+- **🔄 Exportar `.md` ⇄ `.umd`**: clique com o botão direito em qualquer arquivo `.umd` no Explorer, no editor ou na aba → **Export .md** para gravar uma cópia em Markdown padrão **na mesma pasta do original** (todos os componentes visuais viram tabelas GFM, citações, checklists, pipelines, linhas de progresso e imagens, inclusive cards/columns aninhados); clique com o botão direito em qualquer `.md` ou `.markdown` → **Export .umd** para criar o `.umd` correspondente na mesma pasta. As mesmas conversões estão no CLI com `umd export-md` e `umd export-umd` (ambos aceitam `-o/--out`).
 - **🎨 Editor visual interativo**: editor WYSIWYG para Antigravity IDE e VS Code, com inserção de componentes por clique direito, Undo/Redo (`Ctrl+Z` / `Ctrl+Y`), scrollbars/botões hover-only e sincronização em tempo real.
 - **🌗 Temas claro e escuro automáticos**: adapta-se a `vscode-dark`/`vscode-light` e `prefers-color-scheme`.
 - **🖼️ Blocos de imagem nativos (`[IMAGE]` e `![alt](src)`)**: abra imagens locais, incorpore URLs diretas, edite legendas inline e redimensione com presets (S/M/L/Full), armazenando apenas caminhos em texto puro.
@@ -70,7 +71,7 @@ pip install ui-markdown
 umd install
 ```
 
-> **Dica:** recarregue o IDE (`Ctrl+Shift+P` → `Developer: Reload Window`). Clique em qualquer `.umd` para abrir no editor visual.
+> **Dica:** recarregue o IDE (`Ctrl+Shift+P` → `Developer: Reload Window`). Clique em qualquer `.umd` para abrir no editor visual. Para converter sem sair do editor: **botão direito em um `.umd` → Export .md** ou **botão direito em um `.md`/`.markdown` → Export .umd**; o arquivo convertido é gravado ao lado do original.
 
 ---
 
@@ -87,6 +88,10 @@ umd add-row report.umd --table 1 --values "Seed 133|HELD|88.0%" --write
 umd set-metric report.umd --label "HELD" --value "7/8" --subtitle "87.5%" --write
 umd append-chart report.umd --chart 1 --values "Exp 133|91.5" --write
 umd render document.umd -o document.html
+
+# Converte entre UMD e Markdown padrão (grava na pasta do arquivo de origem)
+umd export-md report.umd          # -> report.md
+umd export-umd README.md          # -> README.umd
 ```
 
 ---
@@ -147,7 +152,7 @@ html_output = render_document(doc)
 pytest tests/
 ```
 
-**Status:** 100 testes passando (unitários, roundtrip, segurança, edição, gráficos, CLI, end-to-end com Playwright, fuzzing com Hypothesis e guardas de performance). Cobertura: 76% (branch). Veja [docs/TEST_STRATEGY.pt-BR.md](docs/TEST_STRATEGY.pt-BR.md).
+**Status:** 137 testes passando (unitários, roundtrip, segurança, edição, gráficos, CLI, end-to-end com Playwright, fuzzing com Hypothesis e guardas de performance). Cobertura: 76% (branch). Veja [docs/TEST_STRATEGY.pt-BR.md](docs/TEST_STRATEGY.pt-BR.md).
 
 ---
 

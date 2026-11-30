@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.2] — 2026-11-30
+
+### Added
+- **Export `.md`**: right-click any `.umd` file (Explorer, editor, or tab) → **Export .md** to write a standard Markdown file next to the source. Converts every visual component (nested cards/columns, charts, tables, pipelines, progress, callouts, tasks, images) and inline style spans into portable GFM.
+- **Export `.umd`**: right-click any `.md`/`.markdown` file → **Export .umd** to create the matching UMD file in the same folder as the source.
+- CLI: `umd export-md` and `umd export-umd`, both writing beside the source by default and accepting `-o/--out`.
+- New `tests/test_export_md.py` (35 tests): every visual and textual element in both directions, nested components, table alignment/escaped pipes, CRLF, idempotence, CLI, VS Code menu declarations, JS ↔ Python parity, and rendering of both exported formats. 137 tests total.
+
+### Fixed
+- Nested components no longer leak raw UMD tags into exported Markdown, `[COLUMNS]` with multi-line cards exports as readable blocks instead of one escaped mega-cell, and empty `[TABLE]`/`[CHART]` blocks keep their titles.
+
+---
+
 ## [0.0.9] — unreleased
 
 ### Tests

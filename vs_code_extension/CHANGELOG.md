@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+- Added **Export .md** to the right-click menu of `.umd` files (Explorer, Editor, and Tab context menus): writes a standard Markdown file next to the source `.umd`, converting charts, tables, nested cards/columns, callouts, pipelines, progress bars, checklists, images and inline styles.
+- Added **Export .umd** to the right-click menu of `.md` and `.markdown` files: writes the matching `.umd` in the same folder as the source file.
+
 ## 0.0.9
 - Added **Open with UMD** right-click menu for `.md` and `.markdown` files (Explorer, Editor, and Tab context menus) plus optional **UMD Visual Editor** in `Open With...`.
 - Added full Markdown compatibility layer (Setext headings, ATX H1–H6, reference links/images, linked images, footnotes, escaped punctuation, nested blockquotes, `+`/`*`/`-` lists, `<dl>` blocks, and multi-table separation).

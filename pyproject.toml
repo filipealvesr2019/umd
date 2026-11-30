@@ -1,6 +1,6 @@
 [build-system]
 
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]
 
 build-backend = "setuptools.build_meta"
 
@@ -10,13 +10,14 @@ build-backend = "setuptools.build_meta"
 
 name = "ui-markdown"
 
-version = "0.1.1"
+version = "0.1.2"
 
 description = "UI-Markdown — Interactive visual documents in pure plain text"
 
 readme = "README.md"
 
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 
 requires-python = ">=3.9"
 
@@ -34,7 +35,6 @@ classifiers = [
 
     "Programming Language :: Python :: 3",
 
-    "License :: OSI Approved :: MIT License",
 
     "Topic :: Text Processing :: Markup",
 

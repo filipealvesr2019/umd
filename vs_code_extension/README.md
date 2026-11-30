@@ -12,6 +12,7 @@ Combine fluid Markdown writing with live editable data charts, metric stat cards
 
 - **Zero Companion Files**: Every visual component, chart, table, and style persists cleanly inside a single plain-text `.umd` file.
 - **Open Any `.md` File with UMD**: Right-click any `.md` or `.markdown` file in the Explorer, Editor, or Tab bar and click **Open with UMD** (or **Open With... → UMD Visual Editor**). Regular `.md` editing stays untouched by default.
+- **Export `.md` ⇄ `.umd`**: Right-click a `.umd` file → **Export .md** to save a standard Markdown copy next to it (all charts, tables, cards, callouts, checklists and images converted), or right-click a `.md`/`.markdown` file → **Export .umd** to create the matching `.umd` in the same folder.
 - **6 Interactive Data Charts**: Horizontal Bar (`bar`), Vertical Column (`column`), Comparison Multi-Series (`comparison`), Pie / Donut (`pie`), Line (`line`), and Curved Spline (`curved`) — all editable directly on the canvas.
 - **Rich Typography Floating Toolbar**: Select any text to change Font Family, Font Size, Letter Spacing, Color (palette + custom picker), Bold, Italic, Underline, Strikethrough, and Inline Code.
 - **Native Image Blocks (`[IMAGE]` & `![alt](src)`)**: Open local images from your PC (**Open Image**), embed direct URLs, resize with hover presets (`S / M / L / Full`), and edit captions inline.
@@ -30,6 +31,7 @@ Combine fluid Markdown writing with live editable data charts, metric stat cards
 1. **`.umd` files**: Click any `.umd` file to open it directly in the **UI-Markdown Visual Editor**.
 2. **`.md` files**: Right-click any `.md` file → **Open with UMD**.
 3. **Insert blocks**: Right-click anywhere on the visual canvas to insert headings, lists, checklists, toggles, tables, images, callouts, stat cards, pipelines, progress meters, or charts.
+4. **Export**: Right-click a `.umd` file → **Export .md** (standard Markdown written beside it), or a `.md`/`.markdown` file → **Export .umd** (UMD written beside it).
 
 ---
 
