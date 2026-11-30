@@ -1,4 +1,4 @@
-name: Publish
+name: Publish to PyPI
 
 on:
   release:
@@ -31,26 +31,3 @@ jobs:
       - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
 
-  vscode-marketplace:
-    name: Build and publish VS Code extension
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Package extension
-        working-directory: vs_code_extension
-        run: npx --yes @vscode/vsce package --no-dependencies --out ../dist/ui-markdown-editor.vsix
-
-      - name: Publish to Visual Studio Marketplace
-        run: npx --yes @vscode/vsce publish --packagePath dist/ui-markdown-editor.vsix
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}

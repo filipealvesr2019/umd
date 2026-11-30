@@ -1,0 +1,36 @@
+name: Publish VS Code Extension
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  vscode-marketplace:
+    name: Build and publish VS Code extension
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Package extension
+        working-directory: vs_code_extension
+        run: |
+          mkdir -p ../dist
+          npx --yes @vscode/vsce package --no-dependencies --out ../dist/ui-markdown-editor.vsix
+          ls -l ../dist/ui-markdown-editor.vsix
+
+      - name: Publish to Visual Studio Marketplace
+        run: |
+          test -f dist/ui-markdown-editor.vsix
+          npx --yes @vscode/vsce publish --packagePath dist/ui-markdown-editor.vsix
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
