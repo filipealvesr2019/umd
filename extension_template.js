@@ -765,7 +765,12 @@ class UmdEditorProvider {
                         document.positionAt(document.getText().length)
                     );
                     edit.replace(document.uri, fullRange, e.text);
-                    vscode.workspace.applyEdit(edit).then(() => {
+                    vscode.workspace.applyEdit(edit).then(async (applied) => {
+                        if (applied) {
+                            try {
+                                await document.save();
+                            } catch (err) {}
+                        }
                         setTimeout(() => {
                             isInternalEdit = false;
                         }, 100);

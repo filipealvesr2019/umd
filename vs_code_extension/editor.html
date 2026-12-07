@@ -2830,13 +2830,15 @@
           fetch('/api/save', {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-            body: msg.text
+            body: msg.text,
+            keepalive: true
           });
         }
       }
     }
   };
   const page = document.getElementById('editor-page');
+  page.addEventListener('input', scheduleSave);
   const contextMenu = document.getElementById('context-menu');
   const formatBar = document.getElementById('format-bar');
   const DOC_BASE_URI_RAW = "__DOC_BASE_URI__";
@@ -3540,6 +3542,7 @@
     }
     const range = sel.getRangeAt(0);
     const page = document.getElementById('editor-page');
+  page.addEventListener('input', scheduleSave);
     if (!page) {
       isSelectAllActive = false;
       return;
@@ -3767,6 +3770,7 @@
 
       ev.preventDefault();
       const page = document.getElementById('editor-page');
+  page.addEventListener('input', scheduleSave);
       if (!page) return;
 
       if (activeEl && typeof activeEl.blur === 'function') {
@@ -3789,6 +3793,7 @@
       if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
         const range = sel.getRangeAt(0);
         const page = document.getElementById('editor-page');
+  page.addEventListener('input', scheduleSave);
         const isExactPage = page && (
           range.startContainer === page && range.startOffset === 0 &&
           range.endContainer === page && range.endOffset >= page.childNodes.length
@@ -4034,6 +4039,7 @@
     if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
 
     const page = document.getElementById('editor-page');
+  page.addEventListener('input', scheduleSave);
     if (!page) return;
 
     const range = sel.getRangeAt(0);
@@ -4092,6 +4098,7 @@
     }
     if (action === 'clipboard-select-all') {
       const page = document.getElementById('editor-page');
+  page.addEventListener('input', scheduleSave);
       if (page) {
         const sel = window.getSelection();
         sel.removeAllRanges();
@@ -7448,6 +7455,18 @@
     }
     vscode.postMessage({ type: 'edit', text: text });
   }
+
+  function flushPendingSave() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      persist();
+    }
+  }
+  window.addEventListener('pagehide', flushPendingSave);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushPendingSave();
+  });
 </script>
 </body>
 </html>

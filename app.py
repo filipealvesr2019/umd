@@ -53,6 +53,34 @@ def build_html(file_path: Path) -> str:
     return template.replace("__INITIAL_CONTENT_BASE64__", b64_content)
 
 
+def make_handler(target: Path, bridge: UmdBridge):
+    """Cria o handler HTTP que serve o HTML atualizado e salva edições."""
+    import http.server
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = build_html(target).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_POST(self):
+            if self.path == "/api/save":
+                length = int(self.headers.get("Content-Length", 0))
+                raw_text = self.rfile.read(length).decode("utf-8")
+                bridge.save(raw_text)
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"ok")
+
+        def log_message(self, *args):
+            pass
+
+    return Handler
+
+
 def run_app(file_path: str | Path) -> int:
     """Inicia a janela nativa do UMD."""
     target = Path(file_path).resolve()
@@ -76,28 +104,7 @@ def run_app(file_path: str | Path) -> int:
         import http.server
         import webbrowser
 
-        class Handler(http.server.BaseHTTPRequestHandler):
-            def do_GET(self):
-                body = html_doc.encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-
-            def do_POST(self):
-                if self.path == "/api/save":
-                    length = int(self.headers.get("Content-Length", 0))
-                    raw_text = self.rfile.read(length).decode("utf-8")
-                    bridge.save(raw_text)
-                    self.send_response(200)
-                    self.end_headers()
-                    self.wfile.write(b"ok")
-
-            def log_message(self, *args):
-                pass
-
-        server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        server = http.server.HTTPServer(("127.0.0.1", 0), make_handler(target, bridge))
         port = server.server_address[1]
         url = f"http://127.0.0.1:{port}"
         print(f"Abrindo UMD em {url}...")
